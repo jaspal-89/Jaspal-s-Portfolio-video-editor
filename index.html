@@ -1264,9 +1264,47 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
     .cv-longform-feature{position:relative}
     .cv-longform-mute-btn{position:absolute;right:14px;top:14px;z-index:4}
 
-</style>
+
+    /* Cinematic portfolio opening */
+    body.intro-active{overflow:hidden}
+    .portfolio-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:24px;background:#070709;color:#fff;opacity:1;visibility:visible;transition:opacity .85s cubic-bezier(.76,0,.24,1),visibility .85s}
+    .portfolio-intro:before,.portfolio-intro:after{content:"";position:absolute;pointer-events:none}
+    .portfolio-intro:before{inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(239,35,60,.16),transparent 42%),linear-gradient(120deg,rgba(255,255,255,.025),transparent 35%,rgba(239,35,60,.035));}
+    .portfolio-intro:after{inset:0;opacity:.055;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%)}
+    .portfolio-intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-topline{position:absolute;top:clamp(24px,5vh,54px);left:clamp(22px,5vw,70px);right:clamp(22px,5vw,70px);display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,.42);font:700 10px/1.4 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .intro-center{position:relative;z-index:1;width:min(100%,1000px);text-align:center}
+    .intro-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;color:#ff8791;font:700 10px/1.4 'Space Grotesk',sans-serif;letter-spacing:.32em;text-transform:uppercase;animation:introRise .7s .1s both}
+    .intro-kicker:before{content:"";width:24px;height:1px;background:#ef233c;box-shadow:0 0 12px #ef233c}
+    .intro-name{overflow:hidden;font:800 clamp(76px,17vw,190px)/.86 'Sora',sans-serif;letter-spacing:-.095em;text-transform:uppercase}
+    .intro-name span{display:inline-block;background:linear-gradient(180deg,#fff 15%,#ffdfe2 56%,#ff4358 100%);color:transparent;-webkit-background-clip:text;background-clip:text;animation:introNameIn 1.05s cubic-bezier(.16,1,.3,1) .18s both}
+    .intro-role{margin-top:24px;color:rgba(255,255,255,.66);font:600 clamp(11px,1.6vw,14px)/1.5 'Space Grotesk',sans-serif;letter-spacing:.24em;text-transform:uppercase;animation:introRise .75s .55s both}
+    .intro-rule{width:min(320px,62vw);height:2px;margin:34px auto 0;background:rgba(255,255,255,.12);overflow:hidden;animation:introRise .7s .7s both}
+    .intro-rule span{display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#ef233c,#ff8791,transparent);transform:scaleX(0);transform-origin:left;animation:introProgress 1.65s .8s cubic-bezier(.7,0,.2,1) forwards;box-shadow:0 0 16px rgba(239,35,60,.8)}
+    .intro-bottom{position:absolute;bottom:clamp(24px,5vh,54px);left:clamp(22px,5vw,70px);right:clamp(22px,5vw,70px);display:flex;align-items:center;justify-content:space-between;gap:18px;color:rgba(255,255,255,.38);font:600 9px/1.5 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .intro-skip{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 15px;background:rgba(255,255,255,.035);color:rgba(255,255,255,.76);font:700 10px/1 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+    .intro-skip:hover{background:rgba(239,35,60,.16);border-color:rgba(255,77,90,.6);color:#fff}
+    @keyframes introRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes introNameIn{from{opacity:0;transform:translateY(110%) skewY(7deg);filter:blur(12px)}to{opacity:1;transform:translateY(0) skewY(0);filter:blur(0)}}
+    @keyframes introProgress{to{transform:scaleX(1)}}
+    @media(max-width:600px){.intro-topline,.intro-bottom{left:20px;right:20px}.intro-topline{font-size:8px;letter-spacing:.13em}.intro-bottom{font-size:8px;letter-spacing:.12em}.intro-name{font-size:clamp(68px,19vw,118px)}.intro-role{letter-spacing:.15em}}
+    @media(prefers-reduced-motion:reduce){.portfolio-intro,.intro-kicker,.intro-name span,.intro-role,.intro-rule,.intro-bottom{animation:none!important;transition:none!important}.intro-name span{opacity:1;transform:none;filter:none}.intro-rule span{transform:scaleX(1)}}
+
+  </style>
 </head>
-<body>
+<body class="intro-active">
+
+  
+  <div class="portfolio-intro" id="portfolioIntro" role="status" aria-label="Loading Jaspal's portfolio">
+    <div class="intro-topline"><span>Independent Creative Portfolio</span><span>India · 2026</span></div>
+    <div class="intro-center">
+      <p class="intro-kicker">Video Editor · Creative Producer</p>
+      <h2 class="intro-name"><span>Jaspal</span></h2>
+      <p class="intro-role">Stories in motion. Ideas in focus.</p>
+      <div class="intro-rule" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="intro-bottom"><span>Crafting the first frame</span><button class="intro-skip" id="introSkip" type="button">Skip intro ↗</button></div>
+  </div>
 
   <div class="noise"></div>
 
@@ -2284,6 +2322,29 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
   });
   video.play().catch(function(){});
   sync();
+})();
+</script>
+
+
+<script>
+(function(){
+  const intro=document.getElementById('portfolioIntro');
+  const skip=document.getElementById('introSkip');
+  if(!intro)return;
+  let closed=false;
+  function closeIntro(){
+    if(closed)return;
+    closed=true;
+    intro.classList.add('is-done');
+    document.body.classList.remove('intro-active');
+    window.setTimeout(function(){intro.remove();},900);
+  }
+  if(skip)skip.addEventListener('click',closeIntro);
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    closeIntro();
+  }else{
+    window.setTimeout(closeIntro,2850);
+  }
 })();
 </script>
 
