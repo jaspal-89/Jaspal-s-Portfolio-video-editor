@@ -1265,6 +1265,18 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
     .cv-longform-mute-btn{position:absolute;right:14px;top:14px;z-index:4}
 
 </style>
+<style>
+#gta-edit .cv-gta-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:22px;align-items:stretch}
+#gta-edit .cv-gta-media{position:relative;width:100%;max-width:none;margin:0;padding:0;aspect-ratio:1/1;border-radius:28px;border:1px solid rgba(193,138,255,.28);background:#100b17;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+#gta-edit .cv-gta-media video{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;background:#100b17}
+#gta-edit .cv-gta-info{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:40px 24px;border-radius:28px;border:1px solid rgba(193,138,255,.22);background:radial-gradient(ellipse at 60% 50%,rgba(155,77,255,.23),transparent 72%),linear-gradient(160deg,#241136,#100b17)}
+#gta-edit .wide-card-eyebrow{color:#ead8ff!important;border-color:rgba(193,138,255,.5)!important;background:rgba(155,77,255,.15)!important}
+#gta-edit .spark{background:#c18aff;box-shadow:0 0 18px #9b4dff}
+#gta-edit .wide-card-text .row1{background:linear-gradient(135deg,#fff,#c18aff)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 28px rgba(155,77,255,.35)!important}
+#gta-edit .wide-card-text .row2{-webkit-text-stroke:1.6px #c18aff!important;text-shadow:0 0 24px rgba(155,77,255,.4)!important;color:transparent!important}
+#gta-edit .wide-card-underline{background:linear-gradient(90deg,transparent,#9b4dff,#d4a9ff,#9b4dff,transparent);box-shadow:0 0 18px rgba(155,77,255,.6)}
+@media(max-width:700px){#gta-edit .cv-gta-feature{grid-template-columns:1fr;gap:16px}#gta-edit .cv-gta-info{padding:28px 16px;border-radius:20px}#gta-edit .cv-gta-media{border-radius:20px}}
+</style>
 </head>
 <body>
 
@@ -1420,10 +1432,20 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
             </div>
           </div>
           <div class="cv-video-showcase" id="gta-edit">
-            <div class="section-top"><div><p class="eyebrow">— Gaming &amp; Cinematic Edits</p><h3 class="heading">GTA 6 <span>Cinematic Edit.</span></h3></div></div>
-            <article class="cv-video-card" style="width:100%;max-width:460px;margin-inline:auto">
-              <video controls playsinline preload="none" src="gta-6-edit.mp4" aria-label="GTA 6 cinematic edit" style="width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain;background:#100b17"></video>
-              <div><h4>GTA 6 Edit</h4><p class="muted">Square format · 1:1</p></div>
+            <article class="cv-gta-feature">
+              <div class="cv-video-card cv-gta-media">
+                <video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-edit.mp4" preload="none" aria-label="GTA 6 cinematic edit"></video>
+                <button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 video" aria-pressed="false">🔇</button>
+              </div>
+              <div class="cv-gta-info">
+                <div class="wide-card-content">
+                  <span class="wide-card-eyebrow"><span class="spark"></span> Featured Reel</span>
+                  <h3 class="wide-card-text"><span class="row1">GTA 6</span><span class="row2">EDIT</span></h3>
+                  <span class="wide-card-underline"></span>
+                  <p class="wide-card-tagline">Cinematic gaming edit.</p>
+                  <p class="wide-card-desc">A cinematic showcase of GTA 6, featuring visual storytelling, pacing and sound design.</p>
+                </div>
+              </div>
             </article>
           </div>
           <div class="cv-bottom-cta"><p>Need video content or a complete digital growth partner?</p><a class="btn btn-primary" href="https://wa.me/916280144510?text=Hi%20Crawl%20Vision%2C%20I%20found%20your%20service%20from%20Jaspal%27s%20portfolio.%20I%27d%20like%20to%20discuss%20a%20business%20project." target="_blank" rel="noreferrer">Discuss a Business Project ↗</a></div>
