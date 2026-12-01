@@ -1272,7 +1272,7 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
 #gta-edit .cv-video-card video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1/1;object-fit:contain;background:#100b17}
 #gta-edit .cv-video-card h4{margin:0;color:#f8f4ff}
 #gta-edit .gta-video-grid .cv-video-card>div{padding:14px}
-@media(max-width:700px){#gta-edit .gta-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:700px){#gta-edit .gta-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#gta-edit .gta-video-grid>.gta-featured{grid-column:1/-1;grid-row:1}#gta-edit .gta-video-grid>.cv-video-card:not(.gta-featured){grid-row:2}}
 @media(max-width:420px){#gta-edit .gta-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gta-edit .gta-video-grid .cv-video-card>div{padding:10px}}
 </style>
 </head>
@@ -1422,9 +1422,9 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
           <div class="cv-video-showcase" id="gta-edit">
             <div class="section-top"><div><p class="eyebrow">— Gaming &amp; Cinematic Edits</p><h3 class="heading">GTA 6 <span>Edits.</span></h3></div></div>
             <div class="gta-video-grid">
-              <article class="cv-video-card"><video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-edit.mp4" preload="none" aria-label="GTA 6 edit 1"></video><button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 edit 1" aria-pressed="false">🔇</button><div><h4>GTA 6 Edit 01</h4></div></article>
-              <article class="cv-video-card"><video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-video-two.mp4" preload="none" aria-label="GTA 6 edit 2"></video><button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 edit 2" aria-pressed="false">🔇</button><div><h4>GTA 6 Edit 02</h4></div></article>
-              <article class="cv-video-card"><video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-video-three.mp4" preload="none" aria-label="GTA 6 edit 3"></video><button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 edit 3" aria-pressed="false">🔇</button><div><h4>GTA 6 Edit 03</h4></div></article>
+              <article class="cv-video-card"><video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-edit.mp4" preload="none" aria-label="GTA 6 edit 1"></video><button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 edit 1" aria-pressed="false">🔇</button><div><h4>GTA 6 Edit</h4></div></article>
+              <article class="cv-video-card gta-featured"><video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-video-two.mp4" preload="none" aria-label="GTA 6 edit 2"></video><button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 edit 2" aria-pressed="false">🔇</button><div><h4>GTA 6 Edit</h4></div></article>
+              <article class="cv-video-card"><video class="cv-autoplay-video" autoplay muted loop playsinline data-src="gta-6-video-three.mp4" preload="none" aria-label="GTA 6 edit 3"></video><button class="cv-mute-btn" type="button" aria-label="Unmute GTA 6 edit 3" aria-pressed="false">🔇</button><div><h4>GTA 6 Edit</h4></div></article>
             </div>
           </div>
           <div class="cv-video-showcase">
