@@ -2034,15 +2034,18 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
 
     if (quizQuestions.length) renderQuizQuestion();
 
-    // Weekly Packages toggle
+    // Weekly Packages toggle is optional on pages without the packages section.
     const pkgToggle = document.getElementById('pkgToggle');
     const pkgPanel = document.getElementById('pkgPanel');
-    pkgToggle.addEventListener('click', () => {
-      const isOpen = pkgPanel.classList.toggle('open');
-      pkgToggle.classList.toggle('open', isOpen);
-      pkgToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      pkgToggle.querySelector('span').textContent = isOpen ? 'Hide Packages' : 'View Weekly Packages';
-    });
+    if (pkgToggle && pkgPanel) {
+      pkgToggle.addEventListener('click', () => {
+        const isOpen = pkgPanel.classList.toggle('open');
+        pkgToggle.classList.toggle('open', isOpen);
+        pkgToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const label = pkgToggle.querySelector('span');
+        if (label) label.textContent = isOpen ? 'Hide Packages' : 'View Weekly Packages';
+      });
+    }
 
     // Light 3D tilt effect on hover (desktop pointers only)
     function initTilt(selector, maxTilt, scale) {
