@@ -1272,6 +1272,11 @@ body.portfolio-loaded .cv-video-card:nth-child(5){animation-delay:.24s}
 #gta-edit .cv-video-card video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1/1;object-fit:contain;background:#100b17}
 #gta-edit .cv-video-card h4{margin:0;color:#f8f4ff}
 #gta-edit .gta-video-grid .cv-video-card>div{padding:14px}
+/* Desktop-only emphasis for the second GTA 6 edit. */
+@media(min-width:701px){
+  #gta-edit .gta-video-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+  #gta-edit .gta-video-grid>.gta-featured{border-color:rgba(193,138,255,.65);box-shadow:0 0 24px rgba(155,77,255,.20),0 12px 32px rgba(0,0,0,.24)}
+}
 @media(max-width:700px){#gta-edit .gta-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#gta-edit .gta-video-grid>.gta-featured{grid-column:1/-1;grid-row:1}#gta-edit .gta-video-grid>.cv-video-card:not(.gta-featured){grid-row:2}}
 @media(max-width:420px){#gta-edit .gta-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gta-edit .gta-video-grid .cv-video-card>div{padding:10px}}
 .cv-mobile-edit-cta{display:none}
